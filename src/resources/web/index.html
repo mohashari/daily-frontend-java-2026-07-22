@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDevBox - Developer Toolkit & Workspace</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js (Markdown parser) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>JDevBox</h1>
+                    <span>Java Developer Suite</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="kanban">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Kanban Board</span>
+                </button>
+                <button class="nav-item" data-tab="json">
+                    <i class="fa-solid fa-code"></i>
+                    <span>JSON Utilities</span>
+                </button>
+                <button class="nav-item" data-tab="markdown">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <span>Markdown Workspace</span>
+                </button>
+                <button class="nav-item" data-tab="sandbox">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Dev Sandbox</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>Light Mode</span>
+                </button>
+                <div class="connection-status">
+                    <span class="status-dot online"></span>
+                    <span id="connection-text">Connected</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- HEADER -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <h2 id="current-view-title">Dashboard</h2>
+                    <p id="current-view-desc">Overview of your workspace, tasks and utilities.</p>
+                </div>
+                <div class="header-right">
+                    <div id="header-clock" class="digital-clock">00:00:00 PM</div>
+                </div>
+            </header>
+
+            <!-- TAB CONTENT CONTAINER -->
+            <div class="content-container">
+
+                <!-- 1. DASHBOARD TAB -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <div class="dashboard-hero">
+                        <div class="hero-text">
+                            <h3>Welcome back, Developer!</h3>
+                            <p>Here is your developer hub. Manage tasks, format JSON payload data, draft documents, and run code sandbox operations instantly.</p>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat-card">
+                                <span class="stat-number" id="stats-tasks">0</span>
+                                <span class="stat-label">Active Tasks</span>
+                            </div>
+                            <div class="hero-stat-card">
+                                <span class="stat-number" id="stats-actions">0</span>
+                                <span class="stat-label">Actions Logged</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Quick Utilities Panel -->
+                        <div class="card grid-col-2">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-bolt text-accent"></i> Quick Action Tools</h3>
+                            </div>
+                            <div class="quick-tools-grid">
+                                <button class="quick-tool-btn" data-action="new-task">
+                                    <i class="fa-solid fa-circle-plus"></i>
+                                    <span>Create Task</span>
+                                </button>
+                                <button class="quick-tool-btn" data-action="go-json">
+                                    <i class="fa-solid fa-code"></i>
+                                    <span>Format JSON</span>
+                                </button>
+                                <button class="quick-tool-btn" data-action="gen-uuid">
+                                    <i class="fa-solid fa-fingerprint"></i>
+                                    <span>Generate UUID</span>
+                                </button>
+                                <button class="quick-tool-btn" data-action="new-md">
+                                    <i class="fa-solid fa-file-signature"></i>
+                                    <span>MD Draft</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- System Specs Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-brands fa-java text-java"></i> JDevBox Info</h3>
+                            </div>
+                            <div class="info-list">
+                                <div class="info-item">
+                                    <span class="info-label">Platform</span>
+                                    <span class="info-value"><i class="fa-brands fa-linux"></i> Linux (Ubuntu)</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Runtime Engine</span>
+                                    <span class="info-value">Java OpenJDK 21</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">HTTP Server</span>
+                                    <span class="info-value">com.sun.net.httpserver</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Active Port</span>
+                                    <span class="info-value highlight-badge">8080</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Tasks Widget -->
+                    <div class="card dashboard-tasks-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-calendar-day text-primary"></i> Kanban Overview</h3>
+                            <button class="btn btn-sm btn-outline" data-action="view-board">View Board</button>
+                        </div>
+                        <div class="dashboard-task-list" id="recent-tasks-container">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-tasks"></i>
+                                <p>No tasks found. Create a task to get started.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. KANBAN BOARD TAB -->
+                <section id="tab-kanban" class="tab-content">
+                    <div class="board-controls">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="board-search" placeholder="Search tasks by title, content...">
+                        </div>
+                        <button class="btn btn-primary" id="btn-add-task">
+                            <i class="fa-solid fa-plus"></i> New Task
+                        </button>
+                    </div>
+
+                    <div class="kanban-board">
+                        <!-- To Do Column -->
+                        <div class="kanban-column" id="col-todo" data-column="todo">
+                            <div class="column-header">
+                                <div class="col-title-container">
+                                    <span class="column-badge col-todo-badge"></span>
+                                    <h3>To Do</h3>
+                                </div>
+                                <span class="task-count" id="count-todo">0</span>
+                            </div>
+                            <div class="task-list" id="list-todo">
+                                <!-- Tasks injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- In Progress Column -->
+                        <div class="kanban-column" id="col-in_progress" data-column="in_progress">
+                            <div class="column-header">
+                                <div class="col-title-container">
+                                    <span class="column-badge col-progress-badge"></span>
+                                    <h3>In Progress</h3>
+                                </div>
+                                <span class="task-count" id="count-in_progress">0</span>
+                            </div>
+                            <div class="task-list" id="list-in_progress">
+                                <!-- Tasks injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Done Column -->
+                        <div class="kanban-column" id="col-done" data-column="done">
+                            <div class="column-header">
+                                <div class="col-title-container">
+                                    <span class="column-badge col-done-badge"></span>
+                                    <h3>Done</h3>
+                                </div>
+                                <span class="task-count" id="count-done">0</span>
+                            </div>
+                            <div class="task-list" id="list-done">
+                                <!-- Tasks injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. JSON UTILITIES TAB -->
+                <section id="tab-json" class="tab-content">
+                    <div class="tool-options-bar">
+                        <div class="tool-actions-left">
+                            <button class="btn btn-primary" id="btn-json-format">
+                                <i class="fa-solid fa-indent"></i> Format & Beautify
+                            </button>
+                            <button class="btn btn-outline" id="btn-json-minify">
+                                <i class="fa-solid fa-compress"></i> Minify
+                            </button>
+                            <button class="btn btn-outline" id="btn-json-validate">
+                                <i class="fa-solid fa-check-double"></i> Validate
+                            </button>
+                            <button class="btn btn-danger-outline" id="btn-json-clear">
+                                <i class="fa-solid fa-trash-can"></i> Clear
+                            </button>
+                        </div>
+                        <div class="tool-actions-right">
+                            <button class="btn btn-accent" id="btn-json-copy">
+                                <i class="fa-solid fa-copy"></i> Copy Output
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="json-workspace">
+                        <div class="json-pane">
+                            <div class="pane-header">Input JSON</div>
+                            <textarea id="json-input" placeholder='Paste your raw JSON string here...
+Example:
+{
+  "name": "JDevBox",
+  "version": "1.0.0",
+  "features": ["Kanban", "JSON Tools", "Markdown"],
+  "active": true
+}'></textarea>
+                        </div>
+                        <div class="json-pane">
+                            <div class="pane-header">Formatted / Validated Output</div>
+                            <div id="json-output-wrapper">
+                                <pre id="json-output" class="language-json">Output will appear here...</pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="json-feedback-message" class="feedback-banner hidden"></div>
+                </section>
+
+                <!-- 4. MARKDOWN TAB -->
+                <section id="tab-markdown" class="tab-content">
+                    <div class="tool-options-bar">
+                        <div class="tool-actions-left">
+                            <span class="tool-info">Live Markdown Editor</span>
+                        </div>
+                        <div class="tool-actions-right">
+                            <button class="btn btn-outline" id="btn-md-copy-html">
+                                <i class="fa-solid fa-code"></i> Copy HTML
+                            </button>
+                            <button class="btn btn-accent" id="btn-md-download">
+                                <i class="fa-solid fa-download"></i> Save File (.md)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="markdown-workspace">
+                        <div class="markdown-editor-pane">
+                            <div class="editor-toolbar">
+                                <button class="toolbar-btn" data-syntax="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                                <button class="toolbar-btn" data-syntax="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                                <button class="toolbar-btn" data-syntax="header" title="Heading"><i class="fa-solid fa-heading"></i></button>
+                                <button class="toolbar-btn" data-syntax="link" title="Link"><i class="fa-solid fa-link"></i></button>
+                                <button class="toolbar-btn" data-syntax="code" title="Code Block"><i class="fa-solid fa-terminal"></i></button>
+                                <button class="toolbar-btn" data-syntax="quote" title="Blockquote"><i class="fa-solid fa-quote-left"></i></button>
+                                <button class="toolbar-btn" data-syntax="ul" title="Unordered List"><i class="fa-solid fa-list-ul"></i></button>
+                                <button class="toolbar-btn" data-syntax="ol" title="Ordered List"><i class="fa-solid fa-list-ol"></i></button>
+                            </div>
+                            <textarea id="markdown-input" placeholder="# Markdown Editor
+
+Write markdown in this editor, and see the **rendered HTML preview** instantly on the right.
+
+### Core Features:
+1. Live preview with styling
+2. Custom markdown toolbars
+3. Raw HTML code extraction
+4. Direct markdown file downloads
+
+> 'Perfect markdown rendering builds spectacular drafts.' - AGY Team
+"></textarea>
+                        </div>
+                        <div class="markdown-preview-pane">
+                            <div class="preview-header">Live Preview</div>
+                            <div id="markdown-preview" class="markdown-body">
+                                <!-- Rendered Markdown injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. DEV SANDBOX TAB -->
+                <section id="tab-sandbox" class="tab-content">
+                    <div class="sandbox-grid">
+                        <!-- UUID GENERATOR -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-fingerprint text-primary"></i> UUID Generator</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">Generate cryptographically secure UUIDs (Version 4) via the Java backend.</p>
+                                <div class="form-row">
+                                    <button class="btn btn-primary btn-block" id="btn-uuid-generate">Generate UUID</button>
+                                </div>
+                                <div class="result-box mt-3">
+                                    <input type="text" id="uuid-output" readonly placeholder="Generated UUID will appear here">
+                                    <button class="btn-icon-action" id="btn-uuid-copy" title="Copy"><i class="fa-solid fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CRYPTO HASH GENERATOR -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-shield-halved text-accent"></i> Backend Hash Utility</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">Generate standard message digests using Java's built-in cryptography API.</p>
+                                <div class="form-group">
+                                    <label for="hash-text">Text to Hash</label>
+                                    <input type="text" id="hash-text" placeholder="Enter plain text string">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hash-algo">Algorithm</label>
+                                    <select id="hash-algo">
+                                        <option value="MD5">MD5 (128-bit)</option>
+                                        <option value="SHA-1">SHA-1 (160-bit)</option>
+                                        <option value="SHA-256" selected>SHA-256 (256-bit)</option>
+                                        <option value="SHA-512">SHA-512 (512-bit)</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-accent btn-block" id="btn-hash-generate">Hash Value</button>
+                                <div class="result-box mt-3">
+                                    <input type="text" id="hash-output" readonly placeholder="Output Hash string">
+                                    <button class="btn-icon-action" id="btn-hash-copy" title="Copy"><i class="fa-solid fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TEXT ENCODER & DECODER -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-repeat text-success"></i> Encoder & Decoder</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">Convert text using common formats like Base64 and URL encoding.</p>
+                                <div class="form-group">
+                                    <label for="enc-text">Raw Content</label>
+                                    <textarea id="enc-text" rows="3" placeholder="Enter text to encode/decode"></textarea>
+                                </div>
+                                <div class="button-row-grid">
+                                    <button class="btn btn-sm btn-primary" id="btn-enc-b64">B64 Encode</button>
+                                    <button class="btn btn-sm btn-outline" id="btn-dec-b64">B64 Decode</button>
+                                    <button class="btn btn-sm btn-primary" id="btn-enc-url">URL Encode</button>
+                                    <button class="btn btn-sm btn-outline" id="btn-dec-url">URL Decode</button>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label for="enc-output">Result</label>
+                                    <div class="result-box">
+                                        <input type="text" id="enc-output" readonly placeholder="Output string">
+                                        <button class="btn-icon-action" id="btn-enc-copy" title="Copy"><i class="fa-solid fa-copy"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- EPOCH TIME CONVERTER -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-clock text-warning"></i> Epoch Converter</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">Convert between UNIX timestamps and human-readable dates.</p>
+                                <div class="epoch-current">
+                                    <span>Current Unix Epoch:</span>
+                                    <code id="current-epoch-val">0000000000</code>
+                                    <button class="btn-icon-action" id="btn-epoch-current-copy" title="Copy"><i class="fa-solid fa-copy"></i></button>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="epoch-input">Unix Timestamp</label>
+                                    <div class="flex-row">
+                                        <input type="text" id="epoch-input" placeholder="e.g. 1774224000">
+                                        <button class="btn btn-sm btn-outline" id="btn-epoch-to-date">To Date</button>
+                                    </div>
+                                    <div class="epoch-result-text" id="epoch-date-output">--</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="date-input">ISO Date String</label>
+                                    <div class="flex-row">
+                                        <input type="text" id="date-input" placeholder="e.g. 2026-07-22T12:00:00">
+                                        <button class="btn btn-sm btn-outline" id="btn-date-to-epoch">To Epoch</button>
+                                    </div>
+                                    <div class="epoch-result-text" id="epoch-timestamp-output">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- TASK MODAL DIALOG -->
+    <div id="task-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">New Kanban Task</h3>
+                <button class="close-btn" id="btn-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="task-id">
+                <input type="hidden" id="task-column" value="todo">
+                <div class="form-group">
+                    <label for="task-title">Title</label>
+                    <input type="text" id="task-title" placeholder="Brief summary of the work" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" rows="4" placeholder="Detail details on requirements..."></textarea>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due">Due Date</label>
+                        <input type="date" id="task-due">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="btn-modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="btn-modal-save">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Injection -->
+    <script src="app.js"></script>
+</body>
+</html>
